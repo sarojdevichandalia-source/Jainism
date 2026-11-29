@@ -7,157 +7,87 @@
   <meta name="description" content="Explore Jain Shwetambar Terapanth teachings, discourses, sacred chants, rituals and stories in one thoughtfully curated collection.">
   <title>Jainism | Terapanth Spiritual Collection</title>
   <style>
-    :root {
-      color-scheme: light;
-      --plum: #32104f;
-      --purple: #542276;
-      --gold: #d3a83e;
-      --cream: #fbf8f1;
-      --ink: #292331;
-      --muted: #716b76;
-      --paper: #fff;
-      --line: #eee7dc;
-      --shadow: 0 16px 44px rgba(49, 20, 71, .09);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
-    a { color: inherit; }
-    .topbar { position: sticky; top: 0; z-index: 5; background: rgba(50, 16, 79, .96); color: #fff; backdrop-filter: blur(12px); }
-    .nav { width: min(1120px, calc(100% - 40px)); min-height: 66px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .brand { display: inline-flex; gap: 10px; align-items: center; color: #fff; text-decoration: none; font-weight: 750; letter-spacing: .02em; }
-    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; color: #ffe4a0; }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links a { color: rgba(255,255,255,.82); font-size: .91rem; text-decoration: none; }
-    .nav-links a:hover { color: #ffe4a0; }
-    .nav-links .nav-cta { padding: 9px 16px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; color: #fff; }
-    .hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 82% 25%, rgba(218,173,76,.27), transparent 31%), linear-gradient(125deg, #32104f 0%, #542276 58%, #80523e 115%); }
-    .hero::after { position: absolute; right: -100px; bottom: -240px; width: 520px; height: 520px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; content: ""; box-shadow: 0 0 0 42px rgba(255,255,255,.025), 0 0 0 84px rgba(255,255,255,.025); }
-    .hero-inner { position: relative; z-index: 1; width: min(1120px, calc(100% - 40px)); margin: auto; padding: 92px 0 88px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #f0d99c; font-size: .78rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
-    .eyebrow::before { width: 24px; height: 1px; background: var(--gold); content: ""; }
-    h1 { max-width: 760px; margin: 18px 0 16px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.7rem, 6vw, 5.2rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.04; }
-    h1 span { color: #f2d58c; }
-    .hero-copy { max-width: 630px; margin: 0; color: rgba(255,255,255,.82); font-size: clamp(1rem, 2vw, 1.15rem); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; font-size: .94rem; font-weight: 700; text-decoration: none; transition: transform .18s ease, background .18s ease; }
-    .button:hover { transform: translateY(-2px); }
-    .button-primary { background: #f1d58f; color: #32104f; }
-    .button-primary:hover { background: #ffe7a9; }
-    .button-quiet { border-color: rgba(255,255,255,.4); color: #fff; }
-    .button-quiet:hover { background: rgba(255,255,255,.1); }
-    .hero-note { margin-top: 32px; color: rgba(255,255,255,.68); font-size: .86rem; }
-    main { width: min(1120px, calc(100% - 40px)); margin: auto; }
-    .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 76px 0 62px; }
-    .section-kicker { color: #8a651c; font-size: .76rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
-    h2 { margin: 8px 0 12px; color: var(--plum); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.9rem, 3.2vw, 2.7rem); font-weight: 500; letter-spacing: -.025em; line-height: 1.15; }
-    .intro p { max-width: 590px; margin: 0; color: var(--muted); }
-    .mantra-card { padding: 25px 28px; border: 1px solid #ebdfc8; border-radius: 18px; background: linear-gradient(135deg, #fffdf8, #f8f0df); box-shadow: var(--shadow); }
-    .mantra-card .devanagari { color: var(--plum); font-size: clamp(1.2rem, 2.5vw, 1.7rem); line-height: 1.8; }
-    .mantra-card p { margin: 7px 0 0; color: #7d6e5c; font-size: .85rem; }
-    .library { padding: 30px 0 76px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
-    .section-heading p { max-width: 450px; margin: 0 0 5px; color: var(--muted); font-size: .94rem; }
-    .collection-link { flex: 0 0 auto; color: var(--purple); font-size: .9rem; font-weight: 750; text-decoration: none; }
-    .collection-link:hover { text-decoration: underline; }
-    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-    .topic { min-height: 160px; padding: 19px 17px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 6px 20px rgba(49,20,71,.035); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-    .topic:hover { transform: translateY(-4px); border-color: #ddc991; box-shadow: var(--shadow); }
-    .topic-number { color: #ad8733; font-size: .75rem; font-weight: 800; letter-spacing: .08em; }
-    .topic h3 { margin: 16px 0 0; color: var(--plum); font-family: Georgia, "Times New Roman", serif; font-size: 1.12rem; font-weight: 600; line-height: 1.25; }
-    .topic-arrow { display: inline-block; margin-top: 8px; color: #8f8293; }
-    .values { margin: 0 0 78px; padding: 34px; border-radius: 20px; color: #fff; background: var(--plum); }
-    .values h2 { margin-top: 0; color: #fff; }
-    .values-intro { max-width: 650px; margin: 0 0 24px; color: rgba(255,255,255,.72); }
-    .values-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .value { padding: 14px 15px; border: 1px solid rgba(255,255,255,.15); border-radius: 12px; background: rgba(255,255,255,.06); }
-    .value strong { display: block; color: #f2d58c; }
-    .value span { color: rgba(255,255,255,.7); font-size: .84rem; }
-    footer { padding: 26px 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .86rem; }
-    footer strong { color: var(--plum); }
-    footer a { color: var(--purple); }
-    @media (max-width: 850px) { .grid { grid-template-columns: repeat(3, 1fr); } .values-list { grid-template-columns: repeat(2, 1fr); } .intro { gap: 28px; } }
-    @media (max-width: 600px) { .nav { width: min(100% - 28px, 1120px); min-height: 60px; } .nav-links { gap: 12px; } .nav-links a:not(.nav-cta) { display: none; } .nav-links .nav-cta { padding: 7px 12px; font-size: .8rem; } .hero-inner { width: min(100% - 36px, 1120px); padding: 72px 0 65px; } main { width: min(100% - 32px, 1120px); } .intro { grid-template-columns: 1fr; padding: 54px 0 44px; } .section-heading { display: block; } .collection-link { display: inline-block; margin-top: 14px; } .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .topic { min-height: 145px; padding: 16px 14px; } .topic h3 { font-size: 1rem; } .values { margin-bottom: 54px; padding: 25px 20px; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+    :root { --plum:#32104f; --purple:#542276; --gold:#d3a83e; --cream:#fbf8f1; --ink:#292331; --muted:#716b76; --paper:#fff; --line:#eee7dc; --shadow:0 16px 44px rgba(49,20,71,.09); }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--cream); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.6; }
+    a { color:inherit; }
+    .topbar { position:sticky; top:0; z-index:5; background:rgba(50,16,79,.96); color:#fff; backdrop-filter:blur(12px); }
+    .nav { width:min(1120px,calc(100% - 40px)); min-height:66px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { display:inline-flex; gap:10px; align-items:center; color:#fff; text-decoration:none; font-weight:750; }
+    .brand-mark { display:grid; width:34px; height:34px; place-items:center; border:1px solid rgba(255,255,255,.4); border-radius:50%; color:#ffe4a0; }
+    .nav-links { display:flex; align-items:center; gap:24px; }
+    .nav-links a { color:rgba(255,255,255,.82); font-size:.91rem; text-decoration:none; }
+    .nav-links .nav-cta { padding:9px 16px; border:1px solid rgba(255,255,255,.45); border-radius:999px; color:#fff; }
+    .hero { position:relative; overflow:hidden; color:#fff; background:radial-gradient(ellipse at 82% 25%,rgba(218,173,76,.27),transparent 31%),linear-gradient(125deg,#32104f,#542276); }
+    .hero-inner { position:relative; z-index:1; width:min(1120px,calc(100% - 40px)); margin:auto; padding:92px 0 88px; }
+    .eyebrow { color:#f0d99c; font-size:.78rem; font-weight:750; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { max-width:760px; margin:18px 0 16px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.7rem,6vw,5.2rem); font-weight:500; letter-spacing:-.045em; line-height:1.04; }
+    h1 span { color:#f2d58c; }
+    .hero-copy { max-width:630px; margin:0; color:rgba(255,255,255,.82); font-size:clamp(1rem,2vw,1.15rem); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .button { display:inline-flex; min-height:48px; align-items:center; justify-content:center; gap:9px; padding:0 20px; border:1px solid transparent; border-radius:999px; font-size:.94rem; font-weight:750; text-decoration:none; }
+    .button-primary { background:#f1d58f; color:#32104f; }
+    .button-quiet { border-color:rgba(255,255,255,.4); color:#fff; }
+    main { width:min(1120px,calc(100% - 40px)); margin:auto; }
+    .intro { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; padding:76px 0 62px; }
+    .section-kicker { color:#8a651c; font-size:.76rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+    h2 { margin:8px 0 12px; color:var(--plum); font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.9rem,3.2vw,2.7rem); font-weight:500; line-height:1.12; }
+    .intro p { max-width:590px; margin:0; color:var(--muted); }
+    .mantra-card { padding:25px 28px; border:1px solid #ebdfc8; border-radius:18px; background:linear-gradient(135deg,#fffdf8,#f8f0df); box-shadow:var(--shadow); }
+    .mantra-card .devanagari { color:var(--plum); font-size:clamp(1.2rem,2.5vw,1.7rem); line-height:1.8; }
+    .library { padding:30px 0 76px; }
+    .section-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:24px; }
+    .section-heading p { max-width:450px; margin:0 0 5px; color:var(--muted); }
+    .collection-link { flex:0 0 auto; color:var(--purple); font-weight:750; text-decoration:none; }
+    .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+    .topic { overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--paper); box-shadow:0 6px 20px rgba(49,20,71,.035); text-decoration:none; transition:.2s; }
+    .topic:hover { transform:translateY(-4px); border-color:#ddc991; box-shadow:var(--shadow); }
+    .topic img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }
+    .topic-body { min-height:118px; padding:14px 15px 16px; }
+    .topic-number { color:#ad8733; font-size:.75rem; font-weight:800; }
+    .topic h3 { margin:7px 0 0; color:var(--plum); font-family:Georgia,"Times New Roman",serif; font-size:1.08rem; line-height:1.25; }
+    .topic-arrow { display:inline-block; margin-top:8px; color:#8f8293; }
+    .values { margin:0 0 78px; padding:34px; border-radius:20px; color:#fff; background:var(--plum); }
+    .values h2 { color:#fff; }
+    .values-list { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .value { padding:14px 15px; border:1px solid rgba(255,255,255,.15); border-radius:12px; background:rgba(255,255,255,.06); }
+    .value strong { display:block; color:#f2d58c; }
+    .value span { color:rgba(255,255,255,.7); font-size:.84rem; }
+    footer { padding:26px 20px; border-top:1px solid var(--line); color:var(--muted); text-align:center; font-size:.86rem; }
+    footer strong, footer a { color:var(--purple); }
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.values-list{grid-template-columns:repeat(2,1fr)}.intro{gap:28px}}
+    @media(max-width:600px){.nav{width:min(100% - 28px,1120px)}.nav-links a:not(.nav-cta){display:none}.hero-inner{width:min(100% - 28px,1120px);padding:68px 0}.intro{grid-template-columns:1fr;padding:52px 0}.section-heading{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.values-list{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
   <header class="topbar">
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ॐ</span><span>Jainism · Terapanth</span></a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#explore">Explore</a>
-        <a class="nav-cta" href="jainism-terapanth-collection.html">Open collection <span aria-hidden="true">↗</span></a>
-      </div>
+      <div class="nav-links"><a href="#about">About</a><a href="#explore">Explore</a><a class="nav-cta" href="jainism-terapanth-collection.html">Open collection ↗</a></div>
     </nav>
   </header>
-
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-inner">
-      <div class="eyebrow">A spiritual collection</div>
-      <h1 id="hero-title">Wisdom for a more <span>peaceful</span> life.</h1>
-      <p class="hero-copy">Discover the teachings and living heritage of Jain Shwetambar Terapanth—from the wisdom of its Acharyas to sacred chants, daily practice and stories for every generation.</p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="jainism-terapanth-collection.html">Explore the collection <span aria-hidden="true">→</span></a>
-        <a class="button button-quiet" href="#explore">Browse topics</a>
-      </div>
-      <p class="hero-note">A curated home for learning, reflection and devotion · Jai Jinendra</p>
-    </div>
+    <div class="hero-inner"><div class="eyebrow">A spiritual collection</div><h1 id="hero-title">Wisdom for a more <span>peaceful</span> life.</h1><p class="hero-copy">Discover the teachings and living heritage of Jain Shwetambar Terapanth—from the wisdom of its Acharyas to sacred chants, daily practice and stories for every generation.</p><div class="hero-actions"><a class="button button-primary" href="jainism-terapanth-collection.html">Explore the collection →</a><a class="button button-quiet" href="#explore">Browse topics</a></div></div>
   </section>
-
   <main>
-    <section class="intro" id="about" aria-labelledby="about-title">
-      <div>
-        <div class="section-kicker">Welcome</div>
-        <h2 id="about-title">A little space for reflection.</h2>
-        <p>This collection brings together discourses, devotional music, rituals and stories in one easy-to-explore place. Choose a topic below to jump straight into the library, or open the full collection to browse every resource.</p>
-      </div>
-      <aside class="mantra-card" aria-label="Jain auspicious mantra">
-        <div class="devanagari" lang="sa">मंगलं भगवान वीरो, मंगलं गौतमो गणि।<br>मंगलं कुन्दकुन्दार्यो, जैनधर्मोऽस्तु मंगलम्॥</div>
-        <p>An auspicious wish for peace and well-being.</p>
-      </aside>
-    </section>
-
-    <section class="library" id="explore" aria-labelledby="explore-title">
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">The library</div>
-          <h2 id="explore-title">Explore the collection</h2>
-        </div>
-        <p>Ten thoughtfully gathered themes, from the Terapanth Acharyas to chants, spiritual practice and Jain stories.</p>
-        <a class="collection-link" href="jainism-terapanth-collection.html">View all resources <span aria-hidden="true">→</span></a>
-      </div>
+    <section class="intro" id="about"><div><div class="section-kicker">Welcome</div><h2>A little space for reflection.</h2><p>This collection brings together discourses, devotional music, rituals and stories in one easy-to-explore place.</p></div><aside class="mantra-card"><div class="devanagari" lang="sa">मंगलं भगवान वीरो, मंगलं गौतमो गणि।<br>मंगलं कुन्दकुन्दार्य, जैन धर्मोऽस्तु मंगलम्॥</div></aside></section>
+    <section class="library" id="explore">
+      <div class="section-heading"><div><div class="section-kicker">The library</div><h2>Explore the collection</h2></div><a class="collection-link" href="jainism-terapanth-collection.html">View all resources →</a></div>
       <div class="grid">
-        <a class="topic" href="jainism-terapanth-collection.html#sec01"><span class="topic-number">01</span><h3>Acharya Mahashraman</h3><span class="topic-arrow" aria-hidden="true">Explore →</span></a>
-        <a class="topic" href="jainism-terapanth-collection.html#sec02"><span class="topic-number">02</span><h3>Acharya Mahapragya</h3><span class="topic-arrow" aria-hidden="true">Explore →</span></a>
-        <a class="topic" href="jainism-terapanth-collection.html#sec03"><span class="topic-number">03</span><h3>Acharya Tulsi</h3><span class="topic-arrow" aria-hidden="true">Explore →</span></a>
-        <a class="topic" href="jainism-terapanth-collection.html#sec04"><span class="topic-number">04</span><h3>Bhaktamar Stotra</h3><span class="topic-arrow" aria-hidden="true">Explore →</span></a>
-        <a class="topic" href="jainism-terapanth-collection.html#sec05"><span class="topic-number">05</span><h3>Pratikraman</h3><span class="topic-arrow" aria-hidden="true">Explore →</span></a>
-        <a class="topic" href="jainism-terapanth-collection.html#sec06"><span class="topic-number">06</span><h3>Jain Stories</h3><span class="topic-arrow" aria-hidden="true">Explore →</span></a>
-        <a class="topic" href="jainism-terapanth-collection.html#sec07"><span class="topic-number">07</span><h3>Acharya Bhikshu</h3><span class="topic-arrow" aria-hidden="true">Explore →</span></a>
-        <a class="topic" href="jainism-terapanth-collection.html#sec08"><span class="topic-number">08</span><h3>Dialogue with Monk</h3><span class="topic-arrow" aria-hidden="true">Explore →</span></a>
-        <a class="topic" href="jainism-terapanth-collection.html#sec09"><span class="topic-number">09</span><h3>Sadhana &amp; Rituals</h3><span class="topic-arrow" aria-hidden="true">Explore →</span></a>
-        <a class="topic" href="jainism-terapanth-collection.html#sec10"><span class="topic-number">10</span><h3>Navkar Mantra</h3><span class="topic-arrow" aria-hidden="true">Explore →</span></a>
-      </div>
-    </section>
-
-    <section class="values" aria-labelledby="values-title">
-      <div class="section-kicker">Guiding principles</div>
-      <h2 id="values-title">Values to carry with us</h2>
-      <p class="values-intro">Jain practice offers timeless ways to meet the world with care, humility and awareness.</p>
-      <div class="values-list">
-        <div class="value"><strong>Ahimsa</strong><span>Compassion and non-violence</span></div>
-        <div class="value"><strong>Anekantavada</strong><span>Respect for many perspectives</span></div>
-        <div class="value"><strong>Aparigraha</strong><span>Simplicity and non-attachment</span></div>
-        <div class="value"><strong>Kshama</strong><span>Forgiveness and understanding</span></div>
+        <a class="topic" href="jainism-terapanth-collection.html#sec01"><img src="01_1_Acharya_Mahashraman.jpg" alt="Acharya Mahashraman"><div class="topic-body"><span class="topic-number">01</span><h3>Acharya Mahashraman</h3><span class="topic-arrow">Explore →</span></div></a>
+        <a class="topic" href="jainism-terapanth-collection.html#sec02"><img src="02_2_Acharya_Mahapragya.jpg" alt="Acharya Mahapragya"><div class="topic-body"><span class="topic-number">02</span><h3>Acharya Mahapragya</h3><span class="topic-arrow">Explore →</span></div></a>
+        <a class="topic" href="jainism-terapanth-collection.html#sec03"><img src="03_3_Acharya_Tulsi.jpg" alt="Acharya Tulsi"><div class="topic-body"><span class="topic-number">03</span><h3>Acharya Tulsi</h3><span class="topic-arrow">Explore →</span></div></a>
+        <a class="topic" href="jainism-terapanth-collection.html#sec04"><img src="04_4_Bhaktamar_Stotra.jpg" alt="Bhaktamar Stotra"><div class="topic-body"><span class="topic-number">04</span><h3>Bhaktamar Stotra</h3><span class="topic-arrow">Explore →</span></div></a>
+        <a class="topic" href="jainism-terapanth-collection.html#sec05"><img src="05_5_Pratikraman.jpg" alt="Pratikraman"><div class="topic-body"><span class="topic-number">05</span><h3>Pratikraman</h3><span class="topic-arrow">Explore →</span></div></a>
+        <a class="topic" href="jainism-terapanth-collection.html#sec06"><img src="06_6_Short_Stories_on_Jainism.jpg" alt="Jain Short Stories"><div class="topic-body"><span class="topic-number">06</span><h3>Jain Stories</h3><span class="topic-arrow">Explore →</span></div></a>
+        <a class="topic" href="jainism-terapanth-collection.html#sec07"><img src="07_7_Acharya_Bhikshu_Founder_of_Terapanth.jpg" alt="Acharya Bhikshu"><div class="topic-body"><span class="topic-number">07</span><h3>Acharya Bhikshu</h3><span class="topic-arrow">Explore →</span></div></a>
+        <a class="topic" href="jainism-terapanth-collection.html#sec08"><img src="08_8_Dialogue_with_Monk.jpg" alt="Dialogue with Monk"><div class="topic-body"><span class="topic-number">08</span><h3>Dialogue with Monk</h3><span class="topic-arrow">Explore →</span></div></a>
+        <a class="topic" href="jainism-terapanth-collection.html#sec09"><img src="09_9_Jain_Sadhana_Rituals.jpg" alt="Jain Sadhana and Rituals"><div class="topic-body"><span class="topic-number">09</span><h3>Sadhana &amp; Rituals</h3><span class="topic-arrow">Explore →</span></div></a>
+        <a class="topic" href="jainism-terapanth-collection.html#sec10"><img src="10_10_Navkar_Mantra_Sacred_Chants.jpg" alt="Navkar Mantra"><div class="topic-body"><span class="topic-number">10</span><h3>Navkar Mantra</h3><span class="topic-arrow">Explore →</span></div></a>
       </div>
     </section>
   </main>
-
-  <footer>
-    <p><strong>Jai Jinendra</strong> · Jainism — Terapanth Spiritual Collection</p>
-    <p>Videos and media are hosted by their respective creators. <a href="script.html">Read the collection guide</a> · <a href="tiles.html">View the cover gallery</a></p>
-  </footer>
+  <footer><p><strong>Jai Jinendra</strong> · Jainism — Terapanth Spiritual Collection</p></footer>
 </body>
 </html>
