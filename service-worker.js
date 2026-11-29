@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jainism-terapanth-v5';
+const CACHE_NAME = 'jainism-terapanth-v6';
 const APP_FILES = [
   './',
   './index.html',
@@ -28,7 +28,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
