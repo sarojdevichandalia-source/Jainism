@@ -1,0 +1,17 @@
+{
+  "id": "jainism-terapanth-collection",
+  "name": "Jainism — Terapanth Spiritual Collection",
+  "short_name": "Terapanth",
+  "description": "Explore Jain Shwetambar Terapanth wisdom, teachings, rituals and stories.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF7EE",
+  "theme_color": "#3d0f75",
+  "icons": [
+    { "src": "icons/jainism.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/jainism.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

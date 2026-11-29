@@ -2,14 +2,114 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=jainism-terapanth-collection%20(2).html">
-  <meta name="description" content="Jainism — Terapanth Spiritual Collection by Saroj Devi Chandalia.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3d0f75">
+  <meta name="description" content="Install and explore Jainism — Terapanth Spiritual Collection by Saroj Devi Chandalia.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Terapanth">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/jainism.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/jainism.svg">
   <title>Jainism — Terapanth Spiritual Collection</title>
-  <script>window.location.replace("jainism-terapanth-collection%20(2).html");</script>
+  <style>
+    :root { color-scheme: light; --plum: #3d0f75; --gold: #f0d58f; --paper: #fbf7ee; --ink: #241f18; --muted: #e9def5; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .appbar { z-index: 1; display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px; padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); color: #fff; background: var(--plum); box-shadow: 0 2px 12px #16062230; }
+    .brand { display: flex; min-width: 0; align-items: center; gap: 9px; color: inherit; text-decoration: none; font-weight: 750; }
+    .brand-mark { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border: 1px solid #ffffff66; border-radius: 50%; color: var(--gold); font-size: 1.35rem; }
+    .brand-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .actions { display: flex; flex: none; align-items: center; gap: 8px; }
+    .action { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; padding: 0 13px; border: 1px solid #ffffff80; border-radius: 999px; background: transparent; color: white; font: inherit; font-size: .82rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .action.primary { border-color: var(--gold); background: var(--gold); color: #32104f; }
+    .action:hover { filter: brightness(1.08); }
+    main { position: relative; flex: 1; min-height: 0; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--paper); }
+    .loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: var(--plum); text-align: center; pointer-events: none; }
+    .loading span { padding: 10px 14px; border-radius: 10px; background: var(--paper); }
+    dialog { width: min(440px, calc(100% - 32px)); padding: 24px; border: 1px solid #e6ddc9; border-radius: 18px; color: var(--ink); background: var(--paper); box-shadow: 0 18px 70px #16062255; }
+    dialog::backdrop { background: #16062288; }
+    dialog h2 { margin: 0 0 10px; color: var(--plum); font-size: 1.25rem; }
+    dialog p, dialog li { color: #5d564a; font-size: .95rem; }
+    dialog ol { padding-left: 22px; }
+    dialog li { margin: 8px 0; }
+    .dialog-actions { display: flex; justify-content: flex-end; margin-top: 20px; }
+    .close { border: 0; background: var(--plum); }
+    @media (max-width: 430px) {
+      .appbar { min-height: 54px; gap: 6px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .brand-text { max-width: 145px; font-size: .83rem; }
+      .action { min-height: 36px; padding: 0 10px; font-size: .76rem; }
+    }
+    @media (display-mode: standalone) { .appbar { padding-top: max(8px, env(safe-area-inset-top)); } }
+  </style>
 </head>
 <body>
-  <p>Opening the Jainism — Terapanth Spiritual Collection…</p>
-  <p>If you are not redirected, <a href="jainism-terapanth-collection%20(2).html">open the collection</a>.</p>
+  <header class="appbar">
+    <a class="brand" href="./" aria-label="Jainism Terapanth Collection home">
+      <span class="brand-mark" aria-hidden="true">ॐ</span>
+      <span class="brand-text">Terapanth Collection</span>
+    </a>
+    <div class="actions">
+      <a class="action" href="jainism-terapanth-collection.html" target="_blank" rel="noopener">Open full page</a>
+      <button class="action primary" id="install" type="button">Install app</button>
+    </div>
+  </header>
+  <main>
+    <div class="loading" id="loading" aria-live="polite"><span>Opening the Terapanth spiritual collection…</span></div>
+    <iframe id="collection" title="Jainism — Terapanth Spiritual Collection" src="jainism-terapanth-collection.html"></iframe>
+  </main>
+  <dialog id="install-help" aria-labelledby="install-title">
+    <h2 id="install-title">Add the collection to your phone</h2>
+    <p id="install-instructions">You can add this site to your Home Screen from your browser menu.</p>
+    <ol id="install-steps">
+      <li>Open this page in your browser (not inside another app).</li>
+      <li>Tap the browser menu or Share button.</li>
+      <li>Choose <strong>Install app</strong> or <strong>Add to Home Screen</strong>.</li>
+    </ol>
+    <div class="dialog-actions"><button class="action close" id="close-help" type="button">Got it</button></div>
+  </dialog>
+  <script>
+    const frame = document.getElementById('collection');
+    const loading = document.getElementById('loading');
+    frame.addEventListener('load', () => { loading.hidden = true; });
+
+    let installPrompt;
+    const installButton = document.getElementById('install');
+    const help = document.getElementById('install-help');
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.textContent = 'Install app';
+    });
+    window.addEventListener('appinstalled', () => {
+      installPrompt = null;
+      installButton.textContent = 'Installed';
+    });
+    installButton.addEventListener('click', async () => {
+      if (installPrompt) {
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        return;
+      }
+      const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      document.getElementById('install-instructions').textContent = isAppleMobile
+        ? 'On iPhone or iPad, use Safari’s Share menu to add this collection to your Home Screen.'
+        : 'Use your browser’s menu to install the collection or add it to your Home Screen.';
+      document.getElementById('install-steps').innerHTML = isAppleMobile
+        ? '<li>Open this page in Safari.</li><li>Tap the <strong>Share</strong> button.</li><li>Scroll and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>'
+        : '<li>Open this page in Chrome or another supported browser.</li><li>Open the browser menu (⋮).</li><li>Tap <strong>Install app</strong> or <strong>Add to Home Screen</strong>, then confirm.</li>';
+      help.showModal();
+    });
+    document.getElementById('close-help').addEventListener('click', () => help.close());
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>
