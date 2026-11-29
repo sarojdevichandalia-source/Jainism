@@ -1,12 +1,13 @@
 # Jainism — Terapanth Spiritual Collection
 
-A mobile-friendly, installable web app for exploring Jain Shwetambar Terapanth teachings, discourses, sacred chants, rituals and stories.
+The app presents the supplied single-file collection at [`jainism-terapanth-collection`](jainism-terapanth-collection).
 
-## Open and install
+## Open, install, or download
 
-First publish the repository with GitHub Pages (**Settings → Pages → Deploy from a branch → `main` → `/ (root)`**). Then open the HTTPS app URL directly in a supported browser:
+Publish this repository with GitHub Pages (**Settings → Pages → Deploy from a branch → `main` → `/ (root)`**), then open the HTTPS site directly in a browser.
 
-- **Android:** Open the site in Chrome, tap **Install app** (or **⋮ → Install app / Add to Home screen**) and confirm.
-- **iPhone/iPad:** Open the site in Safari, tap **Share → Add to Home Screen → Add**.
+- **Android:** In Chrome, tap **Install app** or use **⋮ → Install app / Add to Home screen**.
+- **iPhone/iPad:** In Safari, use **Share → Add to Home Screen → Add**.
+- **Download the HTML:** Use the **Download HTML** button in the app bar to save the collection file to your phone.
 
-The app entry point is [index.html](index.html); the collection remains available as a [standalone page](jainism-terapanth-collection.html). This is an installable web app (PWA), not a downloadable APK or App Store app. Video playback requires an internet connection.
+This is an installable web app, not an APK or App Store download. Video links require an internet connection.
