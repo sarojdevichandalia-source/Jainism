@@ -11,7 +11,17 @@
   "background_color": "#FBF7EE",
   "theme_color": "#3d0f75",
   "icons": [
-    { "src": "icons/jainism.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icons/jainism.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    {
+      "src": "icons/jainism.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/jainism.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
   ]
 }

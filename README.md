@@ -4,11 +4,11 @@ A mobile-friendly, installable web app for exploring Jain Shwetambar Terapanth t
 
 ## Open the app
 
-Visit the [Jainism collection app](https://sarojdevichandalia-source.github.io/Jainism/). The full curated collection is displayed in the app shell and is also available as a [standalone page](jainism-terapanth-collection.html).
+The app entry point is [index.html](index.html). It displays the existing [Terapanth collection](jainism-terapanth-collection.html) and offers a standalone page link.
 
 ## Install on a phone
 
-- **Android:** Open the site in Chrome, tap **Install app** (or Chrome's ⋮ menu → **Install app** / **Add to Home screen**) and confirm.
-- **iPhone/iPad:** Open the site in Safari, tap **Share** → **Add to Home Screen** → **Add**.
+- **Android:** Serve the repository over HTTPS, open it in Chrome, then choose **Install app** or **Add to Home screen** from the browser menu.
+- **iPhone/iPad:** Open the HTTPS site in Safari, tap **Share** → **Add to Home Screen** → **Add**.
 
-The app shell includes a web app manifest, a responsive install/help interface, and a service worker that caches the app and collection for offline access. Videos still need an internet connection and are hosted by their respective creators.
+The web app manifest, responsive install/help interface, and service worker provide the installable app shell and cache the collection for offline access. Curated video playback requires an internet connection and remains hosted by the original video providers.
