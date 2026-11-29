@@ -1,15 +1,28 @@
-const CACHE_NAME = 'jainism-terapanth-v1';
+const CACHE_NAME = 'jainism-terapanth-v2';
 const APP_FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icons/jainism.svg',
-  './jainism-terapanth-collection.html'
+  './jainism-terapanth-collection.html',
+  './01_1_Acharya_Mahashraman.jpg',
+  './02_2_Acharya_Mahapragya.jpg',
+  './03_3_Acharya_Tulsi.jpg',
+  './04_4_Bhaktamar_Stotra.jpg',
+  './05_5_Pratikraman.jpg',
+  './06_6_Short_Stories_on_Jainism.jpg',
+  './07_7_Acharya_Bhikshu_Founder_of_Terapanth.jpg',
+  './08_8_Dialogue_with_Monk.jpg',
+  './09_9_Jain_Sadhana_Rituals.jpg',
+  './10_10_Navkar_Mantra_Sacred_Chants.jpg'
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
-  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_FILES))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (event) => {

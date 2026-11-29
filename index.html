@@ -9,16 +9,16 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Terapanth">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/jainism.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/jainism.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/jainism.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/jainism.svg">
   <title>Jainism — Terapanth Spiritual Collection</title>
   <style>
     :root { color-scheme: light; --plum: #3d0f75; --gold: #f0d58f; --paper: #fbf7ee; --ink: #241f18; }
     * { box-sizing: border-box; }
     html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
-    body { display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    .appbar { z-index: 1; display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px; padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); color: #fff; background: var(--plum); box-shadow: 0 2px 12px #16062230; }
+    body { display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .appbar { z-index: 1; display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 10px; padding: 8px max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); color: #fff; background: var(--plum); box-shadow: 0 2px 12px #16062230; }
     .brand { display: flex; min-width: 0; align-items: center; gap: 9px; color: inherit; text-decoration: none; font-weight: 750; }
     .brand-mark { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border: 1px solid #ffffff66; border-radius: 50%; color: var(--gold); font-size: 1.35rem; }
     .brand-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -41,8 +41,9 @@
     @media (max-width: 430px) {
       .appbar { min-height: 54px; gap: 6px; }
       .brand-mark { width: 32px; height: 32px; }
-      .brand-text { max-width: 145px; font-size: .83rem; }
-      .action { min-height: 36px; padding: 0 10px; font-size: .76rem; }
+      .brand-text { max-width: 112px; font-size: .8rem; }
+      .action { min-height: 36px; padding: 0 9px; font-size: .73rem; }
+      .actions { gap: 5px; }
     }
     @media (display-mode: standalone) { .appbar { padding-top: max(8px, env(safe-area-inset-top)); } }
   </style>
@@ -54,22 +55,18 @@
       <span class="brand-text">Terapanth Collection</span>
     </a>
     <div class="actions">
-      <a class="action" href="jainism-terapanth-collection.html" target="_blank" rel="noopener">Open full page</a>
+      <a class="action" href="./jainism-terapanth-collection.html" target="_blank" rel="noopener">Open page</a>
       <button class="action primary" id="install" type="button">Install app</button>
     </div>
   </header>
   <main>
     <div class="loading" id="loading" aria-live="polite"><span>Opening the Terapanth spiritual collection…</span></div>
-    <iframe id="collection" title="Jainism — Terapanth Spiritual Collection" src="jainism-terapanth-collection.html"></iframe>
+    <iframe id="collection" title="Jainism — Terapanth Spiritual Collection" src="./jainism-terapanth-collection.html"></iframe>
   </main>
   <dialog id="install-help" aria-labelledby="install-title">
-    <h2 id="install-title">Add the collection to your phone</h2>
-    <p id="install-instructions">You can add this site to your Home Screen from your browser menu.</p>
-    <ol id="install-steps">
-      <li>Open this page in your browser (not inside another app).</li>
-      <li>Tap the browser menu or Share button.</li>
-      <li>Choose <strong>Install app</strong> or <strong>Add to Home Screen</strong>.</li>
-    </ol>
+    <h2 id="install-title">Install the collection on your phone</h2>
+    <p id="install-instructions"></p>
+    <ol id="install-steps"></ol>
     <div class="dialog-actions"><button class="action close" id="close-help" type="button">Got it</button></div>
   </dialog>
   <script>
@@ -77,38 +74,61 @@
     const loading = document.getElementById('loading');
     frame.addEventListener('load', () => { loading.hidden = true; });
 
-    let installPrompt;
+    let installPrompt = null;
     const installButton = document.getElementById('install');
     const help = document.getElementById('install-help');
+    const instructions = document.getElementById('install-instructions');
+    const steps = document.getElementById('install-steps');
+
     window.addEventListener('beforeinstallprompt', (event) => {
       event.preventDefault();
       installPrompt = event;
+      installButton.hidden = false;
       installButton.textContent = 'Install app';
     });
     window.addEventListener('appinstalled', () => {
       installPrompt = null;
       installButton.textContent = 'Installed';
     });
+
+    function showInstallHelp(message, items) {
+      instructions.textContent = message;
+      steps.replaceChildren(...items.map((text) => {
+        const item = document.createElement('li');
+        item.textContent = text;
+        return item;
+      }));
+      help.showModal();
+    }
+
     installButton.addEventListener('click', async () => {
       if (installPrompt) {
         installPrompt.prompt();
-        await installPrompt.userChoice;
+        const choice = await installPrompt.userChoice;
+        if (choice.outcome === 'accepted') installButton.textContent = 'Installing…';
         installPrompt = null;
         return;
       }
+
       const isAppleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      document.getElementById('install-instructions').textContent = isAppleMobile
-        ? 'On iPhone or iPad, use Safari’s Share menu to add this collection to your Home Screen.'
-        : 'Use your browser’s menu to install the collection or add it to your Home Screen.';
-      document.getElementById('install-steps').innerHTML = isAppleMobile
-        ? '<li>Open this page in Safari.</li><li>Tap the <strong>Share</strong> button.</li><li>Scroll and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>'
-        : '<li>Open this page in Chrome or another supported browser.</li><li>Open the browser menu (⋮).</li><li>Tap <strong>Install app</strong> or <strong>Add to Home Screen</strong>, then confirm.</li>';
-      help.showModal();
+      if (isAppleMobile) {
+        showInstallHelp('Install this web app from Safari. This adds an app icon to your Home Screen; it does not download an App Store package.', [
+          'Open this page in Safari (not inside the GitHub app or another in-app browser).',
+          'Tap Safari’s Share button.',
+          'Tap “Add to Home Screen”, then tap “Add”.'
+        ]);
+      } else {
+        showInstallHelp('If the install prompt did not appear, use a supported browser’s menu. This installs the web app; it is not an APK download.', [
+          'Open this published HTTPS page directly in Chrome (not inside the GitHub app or another in-app browser).',
+          'Tap the ⋮ menu in Chrome.',
+          'Choose “Install app” or “Add to Home screen”, then confirm.'
+        ]);
+      }
     });
     document.getElementById('close-help').addEventListener('click', () => help.close());
 
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch((error) => console.error('App offline support could not start:', error)));
     }
   </script>
 </body>
