@@ -8,6 +8,6 @@ Publish this repository with GitHub Pages (**Settings → Pages → Deploy from 
 
 - **Android:** In Chrome, tap **Install app** or use **⋮ → Install app / Add to Home screen**.
 - **iPhone/iPad:** In Safari, use **Share → Add to Home Screen → Add**.
-- **Download the HTML:** Use the **Download HTML** button in the app bar to save the collection file to your phone.
+- **Download the HTML:** Use the **Download HTML** button in the app bar to save the supplied single-file collection to your phone.
 
 This is an installable web app, not an APK or App Store download. Video links require an internet connection.
